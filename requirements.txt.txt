@@ -1,0 +1,50 @@
+# DA-STE, Frontiers in Marine Science manuscript 1974292
+#
+# ─────────────────────────────────────────────────────────────────────
+#  PIN THESE BEFORE YOU PUBLISH. The versions below are bare names.
+#
+#  Run this in the SAME Colab session that trained the models, so the
+#  versions recorded are the ones that produced the published numbers,
+#  then paste the output over the block beneath it:
+#
+#     import numpy, scipy, sklearn, torch, pandas, xarray, matplotlib
+#     for m in (numpy, scipy, sklearn, torch, pandas, xarray,
+#               matplotlib):
+#         print(f"{m.__name__}=={m.__version__}")
+#
+#  scikit-learn matters most. Stage III is RidgeCV plus a bagging
+#  regressor of gradient boosting regressors, and its results drift
+#  slightly between scikit-learn versions. The ablation harness
+#  allows 0.02 for exactly this reason.
+# ─────────────────────────────────────────────────────────────────────
+
+# Core numerics
+numpy
+scipy
+pandas
+
+# Stage III, and every table in 03_evaluation
+scikit-learn
+
+# Stages I and II
+torch
+
+# Reading the netCDF source files
+xarray
+netCDF4
+
+# Figures
+matplotlib
+seaborn
+Pillow
+
+# Saving and loading the ensembles
+joblib
+
+# ── Optional ─────────────────────────────────────────────────────────
+# Map projections, only if your figure scripts use them.
+# cartopy
+
+# Needed by 04_figures/make_figure7_tsne.py for the t-SNE embedding.
+# Already a dependency of scikit-learn, listed here for clarity.
+# scikit-learn provides sklearn.manifold.TSNE

@@ -12,7 +12,7 @@ School of Computer Science Engineering and Information Systems
 
 Repository: https://github.com/NILAVUNIZA/daste_enso
 
-Archived at Zenodo: **[DOI 10.5281/zenodo.XXXXXXX](https://doi.org/10.5281/zenodo.XXXXXXX)**
+Archived at Zenodo: **[DOI 10.5281/zenodo.25161226](https://doi.org/10.5281/zenodo.25161226)**
 Trained weights and out-of-fold predictions: **[DOI 10.5281/zenodo.YYYYYYY](https://doi.org/10.5281/zenodo.YYYYYYY)**
 
 Replace `XXXXXXX` and `YYYYYYY` above once both Zenodo records are

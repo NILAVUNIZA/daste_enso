@@ -6,6 +6,13 @@ from matplotlib.ticker import MultipleLocator
 
 OUT = 'Figure9.jpg'
 
+# The DA-STE row and the three margin arrays below are the recomputed
+# Stage III values, which are the ones in Tables 5 and 6 of the paper.
+# They supersede an earlier set taken from multilead_strict.csv and
+# multilead_margins.csv, written before Stage III was refitted under
+# scikit-learn 1.6.1; the largest difference between the two sets is
+# 0.005174 at h = 18. The other four series and PERS are unaffected.
+
 LEADS = np.array([1, 3, 6, 9, 12, 18, 24])
 
 SERIES = [
@@ -13,13 +20,13 @@ SERIES = [
     ('MS-ConvLSTM', [0.8145, 0.6383, 0.3318, 0.0800, -0.0677, -0.2093, -0.2706], '#0072B2', 'o', 1.4, 2),
     ('DA-GSTNN',    [0.7485, 0.6512, 0.4130, 0.1849,  0.0656, -0.0615, -0.1993], '#1B8F6B', 's', 1.4, 2),
     ('3D-CNN',      [0.8630, 0.7782, 0.5028, 0.2238,  0.0758, -0.0409, -0.2536], '#B5730B', '^', 1.4, 2),
-    ('DA-STE',      [0.8749, 0.7168, 0.3553, 0.2101,  0.3293,  0.1981,  0.1575], '#B5577F', 'D', 2.6, 5),
+    ('DA-STE',      [0.8747, 0.7158, 0.3577, 0.2094,  0.3344,  0.1929,  0.1551], '#B5577F', 'D', 2.6, 5),
 ]
 PERS = np.array([0.9732, 0.8050, 0.4364, 0.1148, -0.0601, -0.2074, -0.3158])
 
-MARGIN = np.array([-0.098, -0.088, -0.081, 0.095, 0.389, 0.405, 0.473])
-MLO = np.array([-0.157, -0.179, -0.235, -0.129, 0.107, 0.133, 0.167])
-MHI = np.array([-0.060, -0.015, 0.074, 0.328, 0.671, 0.635, 0.761])
+MARGIN = np.array([-0.0984, -0.0892, -0.0787, 0.0947, 0.3945, 0.4003, 0.4709])
+MLO = np.array([-0.156, -0.180, -0.234, -0.127, 0.109, 0.128, 0.165])
+MHI = np.array([-0.060, -0.016, 0.077, 0.326, 0.677, 0.633, 0.759])
 
 INK, MUTED, GRID = '#1a1a1a', '#5a5a5a', '#d8d8d8'
 
@@ -55,7 +62,7 @@ ax1.set_title('(a) Skill against lead time', loc='left',
               fontsize=9, fontweight='bold', pad=8)
 
 # direct labels, so the two lines that carry the argument need no legend lookup
-ax1.annotate('DA-STE', xy=(24, 0.1575), xytext=(21.3, 0.33),
+ax1.annotate('DA-STE', xy=(24, 0.1551), xytext=(21.3, 0.33),
              color='#8E3F62', fontsize=8.5, fontweight='bold', ha='center')
 ax1.annotate('Persistence', xy=(24, -0.3158), xytext=(20.6, -0.40),
              color=INK, fontsize=8.5, fontweight='bold', ha='center')

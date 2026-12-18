@@ -44,21 +44,21 @@ sequences, K = 5, confirmed at K = 8, against persistence.
 01_partitioning/   data preparation and the evaluation partitions
 02_training/       the three stages
 03_evaluation/     every number in the paper
-04_figures/        the figures
-notebooks/         the executed notebook
+04_figures/        the figures, and the published PNGs in Published/
 ```
 
 ### 01_partitioning
 
 | File | What it does |
 |---|---|
-| `preprocess_godas_cmip5.py` | reads the three netCDF files, builds the windowed arrays |
-| `build_blocked_folds.py` | the scattered and blocked partitions, side by side |
-| `build_partition_listing.py` | writes the month listing below |
-| `partition_months.csv` | 442 rows: input window, target month, split, fold at K=5 and K=8, embargo flag |
+| `1.preprocess_godas_cmip5.py` | reads the three netCDF files, builds the windowed arrays |
+| `2.build_blocked_folds.py` | the scattered and blocked partitions, side by side |
+| `3.build_partition_listing.py` | writes the month listing below |
+| `4.Supplementary_S1_partition_months.csv` | 442 rows: input window, target month, split, fold at K=5 and K=8, embargo flag |
 
-`partition_months.csv` is Supplementary Table S4 of the paper. It is
-the only data file here; everything else is third-party (see **Data**).
+That CSV is **Supplementary Table S4** of the paper, despite the `S1`
+in its filename, which is a leftover from an earlier draft. It is the
+only data file here; everything else is third-party (see **Data**).
 
 ### 02_training
 
@@ -76,17 +76,17 @@ the only data file here; everything else is third-party (see **Data**).
 
 | File | Produces |
 |---|---|
-| `blocked_cv_embargo.py` | the primary leakage-free protocol |
-| `persistence_baselines.py` | persistence at every lead |
-| `bootstrap_both_splits.py` | intervals on both partitions |
-| `bootstrap_margins.py` | paired intervals against the baselines |
-| `multilead_strict.py` | skill against persistence across lead time |
-| `leakfree_extras.py` | the phase and seasonal breakdowns |
-| `stage2_ablation_members.py` | the four ablation arms |
-| `stage2_ablation_stage3.py` | those arms through the leakage-free protocol |
-| `verify_all_tables.py` | **regenerates every table, no GPU needed** |
-| `check_cmip5_axis.py`, `check_cmip5_label.py` | the CMIP5 axis check described below |
-| `save_graph_arrays_once.py` | rebuilds the graph-node arrays |
+| `1.blocked_cv_embargo.py` | the primary leakage-free protocol |
+| `2.persistence_baselines.py` | persistence at every lead |
+| `3.split_b_bootstrap.py` | intervals on both partitions |
+| `4.bootstrap_margins.py` | paired intervals against the baselines |
+| `5.multilead_strict.py` | skill against persistence across lead time |
+| `6.leakfree_extras.py` | the phase and seasonal breakdowns |
+| `7.stage2_ablation_members.py` | the four ablation arms |
+| `8.stage3_ablation.py` | those arms through the leakage-free protocol |
+| `9.verify_all_tables.py` | **regenerates every table, no GPU needed** |
+| `10.check_cmip5_axis.py`, `11.check_cmip5_label.py` | the CMIP5 axis check described below |
+| `12.save_graph_arrays_once.py` | rebuilds the graph-node arrays |
 
 ---
 
@@ -98,7 +98,7 @@ small arrays from the weights record, then:
 ```bash
 pip install -r requirements.txt
 export DASTE_DATA=/path/to/downloaded/arrays
-python 03_evaluation/verify_all_tables.py
+python 03_evaluation/9.verify_all_tables.py
 ```
 
 This regenerates Tables 3 to 10 from the stored out-of-fold
@@ -188,7 +188,16 @@ what appears here:
 - `train_stage3.py` is the corrected meta-ensemble, fitted on 353 and
   evaluated once on 89.
 
-The executed notebook in `notebooks/` retains its stored output.
+### Stage III was refitted, and the scripts carry the refitted values
+
+Stage III was refitted under scikit-learn 1.6.1 after the first
+deposit. The refitted DA-STE correlations are the ones in Tables 5 and
+6 of the paper; the largest difference from the earlier set is 0.005174
+at h = 18. `6.leakfree_extras.py` and `8.stage3_ablation.py` gate on
+the refitted values with a tolerance of 0.02, wide enough to absorb the
+same drift on another scikit-learn release, and `4.Make_Figure9.py`
+plots them. A reader who finds a third-decimal difference against the
+paper is seeing this drift, not an error.
 
 ---
 
